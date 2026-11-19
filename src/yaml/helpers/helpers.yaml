@@ -14,6 +14,9 @@ input_boolean:
     initial: off
   ee_solar_running:
     name: "EE Solar Running"
+  ee_solar_charge_from_grid:
+    name: "EE Solar Charge From Grid"
+    initial: off
 
 input_number:
   ee_observed_battery_flow:
@@ -157,6 +160,20 @@ input_number:
     step: 100000
     unit_of_measurement: "mW"
     name: "ZN Crossover"
+  ee_solar_onpeak_reserve:
+    min: 0.0
+    max: 100.0
+    step: 1.0
+    unit_of_measurement: "%"
+    name: "On Peak Reserve %"
+    initial: 68
+  ee_solar_offpeak_reserve:
+    min: 0.0
+    max: 100.0
+    step: 1.0
+    unit_of_measurement: "%"
+    name: "Off Peak Reserve %"
+    initial: 92
     
 input_text:
   ee_observed_tariff:

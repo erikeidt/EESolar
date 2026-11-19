@@ -14,6 +14,9 @@ input_boolean:
     initial: off
   ee_solar_running:
     name: "EE Solar Running"
+  ee_solar_charge_from_grid:
+    name: "EE Solar Charge From Grid"
+    initial: off
 
 input_number:
   ee_observed_battery_flow:
@@ -157,6 +160,20 @@ input_number:
     step: 100000
     unit_of_measurement: "mW"
     name: "ZN Crossover"
+  ee_solar_onpeak_reserve:
+    min: 0.0
+    max: 100.0
+    step: 1.0
+    unit_of_measurement: "%"
+    name: "On Peak Reserve %"
+    initial: 68
+  ee_solar_offpeak_reserve:
+    min: 0.0
+    max: 100.0
+    step: 1.0
+    unit_of_measurement: "%"
+    name: "Off Peak Reserve %"
+    initial: 92
     
 input_text:
   ee_observed_tariff:
@@ -1293,7 +1310,7 @@ automation:
                   peak_end: "{{ 989 if summer else 961 }}"
                   second_start: 1018
                   second_end: 1201
-                  reserve: "{{ 74 if summer else 78 }}"
+                  reserve: "{{ states('input_number.ee_solar_onpeak_reserve') if summer else states('input_number.ee_solar_offpeak_reserve') }}"
                 doit: true
             - action: input_number.increment
               metadata: {}
@@ -1311,7 +1328,7 @@ automation:
                   peak_rule: "{{ 'DL' if summer else 'ZN' }}"
                   peak_start: "{{ 1021 if summer else 1018 }}"
                   peak_end: 1201
-                  reserve: "{{ 65 if summer else 78 }}"
+                  reserve: "{{ states('input_number.ee_solar_onpeak_reserve') if summer else states('input_number.ee_solar_offpeak_reserve') }}"
                 doit: true
         - conditions:
             - condition: trigger
@@ -1327,7 +1344,7 @@ automation:
                       (time_now | as_datetime).hour * 60 + (time_now | as_datetime).minute
                     }}
                   peak_end: "{{ 960 if summer else 930 }}"
-                  reserve: "{{ 75 if summer else 82 }}"
+                  reserve: "{{ states('input_number.ee_solar_onpeak_reserve') if summer else states('input_number.ee_solar_offpeak_reserve') }}"
                 doit: true
             - action: input_number.increment
               metadata: {}
@@ -1345,7 +1362,7 @@ automation:
                   peak_rule: ZN
                   peak_start: 450
                   peak_end: 930
-                  reserve: 96
+                  reserve: "{{ states('input_number.ee_solar_onpeak_reserve') if summer else states('input_number.ee_solar_offpeak_reserve') }}"
                 doit: true
         - conditions:
             - condition: trigger
@@ -1382,7 +1399,7 @@ automation:
                           peak_rule: DL
                           peak_start: 1021
                           peak_end: 1201
-                          reserve: 65
+                          reserve: "{{ states('input_number.ee_solar_onpeak_reserve') if summer else states('input_number.ee_solar_offpeak_reserve') }}"
                         doit: true
                 - if:
                     - condition: template
@@ -1402,7 +1419,7 @@ automation:
                           peak_rule: ZN
                           peak_start: 1018
                           peak_end: 1201
-                          reserve: 78
+                          reserve: "{{ states('input_number.ee_solar_onpeak_reserve') if summer else states('input_number.ee_solar_offpeak_reserve') }}"
                         doit: true
     - if:
         - condition: template

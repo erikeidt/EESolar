@@ -224,10 +224,37 @@
                   "name": "Solar Prediction",
                   "vertical": false,
                   "features_position": "bottom"
+                }
+              ],
+              "column_span": 3
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "Settings",
+                  "heading_style": "title",
+                  "grid_options": {
+                    "rows": 1,
+                    "columns": 6
+                  }
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_number.ee_solar_onpeak_reserve"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_number.ee_solar_offpeak_reserve"
                 },
                 {
                   "type": "tile",
                   "entity": "input_number.ee_solar_zn_crossover"
+                },
+                {
+                  "type": "tile",
+                  "entity": "input_boolean.ee_solar_charge_from_grid"
                 }
               ],
               "column_span": 3
